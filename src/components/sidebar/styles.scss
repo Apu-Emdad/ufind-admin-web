@@ -1,0 +1,127 @@
+@use '/src/styles/common.variables.scss' as common;
+
+$sidebarBgPrimary: #212120;
+$sidebarBgSecondary: #201c26;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  row-gap: 20px;
+  width: 260px;
+  height: 100%;
+  padding: 20px 0 0 0;
+  transition: 0.5s;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+
+  background-color: #fff;
+
+  .logo {
+    display: flex;
+    padding-left: 30px;
+    column-gap: 20px;
+    transition: 0.5s;
+
+    &__character {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff96;
+      border-radius: 4px;
+      transition: 0.5s;
+
+      h2 {
+        font-size: 24px;
+        margin: 0;
+        color: $sidebarBgSecondary;
+      }
+    }
+
+    &__user {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      h2 {
+        font-size: 24px;
+        margin: 0;
+        color: #fff;
+      }
+    }
+
+    &__image {
+      width: 50px;
+      height: 50px;
+
+      img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    // row-gap: 10px;
+  }
+
+  .sidebar-toogler {
+    width: 25px;
+    background: #454a52;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    position: absolute;
+    right: -13px;
+    bottom: 150px;
+
+    .material-icons {
+      color: #a4a3a7;
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    top: 0;
+  }
+}
+
+.sidebar-collapsed {
+  width: 80px;
+
+  .logo {
+    padding-left: 20px;
+
+    &__user {
+      display: none;
+    }
+  }
+
+  .links {
+    .link {
+      padding-left: 25px;
+
+      &__name {
+        display: none;
+      }
+
+      .MuiAccordionSummary-root {
+        .MuiAccordionSummary-content {
+          .MuiTypography-root {
+            display: none;
+          }
+        }
+
+        .MuiAccordionSummary-expandIconWrapper {
+          display: none;
+        }
+      }
+    }
+  }
+}

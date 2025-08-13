@@ -1,0 +1,11 @@
+@use '/src/styles/common.variables.scss' as common;
+
+.bottom-navbar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  box-shadow: rgba(17, 12, 46, 0.15) 0px 48px 100px 0px;
+}

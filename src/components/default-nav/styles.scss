@@ -1,0 +1,32 @@
+@use '/src/styles/common.variables.scss' as common;
+
+.custom-header {
+  background: common.$primaryBgColor !important;
+  background-color: common.$primaryBgColor !important;
+  // background: $primaryColor;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px !important;
+
+  .MuiButton-text {
+    color: common.$primaryTextColor;
+  }
+
+  .login-btn {
+    background: common.$primaryColor;
+    color: common.$primaryBgColor;
+    font-weight: 500;
+    padding: 4px 16px;
+
+    &:hover {
+      background: common.$primaryColor;
+      color: common.$primaryBgColor;
+    }
+  }
+
+  .signup-btn {
+    color: common.$primaryColor;
+  }
+
+  .ham-menu {
+    color: common.$primaryColor;
+  }
+}

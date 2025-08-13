@@ -1,0 +1,48 @@
+image: ubuntu:20.04
+
+pipelines:
+  default:
+    - step:
+        name: Deploy to Server U-Find
+        deployment: docker-build
+        script:
+          # Step 1: Update and Install Required Libraries
+          - echo "Updating and installing required libraries"
+          - apt-get update -y
+          - apt-get upgrade -y
+          - apt-get install -y curl build-essential libssl-dev libffi-dev python3-dev libc6 libc6-dev libstdc++6 openssh-client mysql-client
+
+          # Step 2: Set up SSH key
+          - echo "Set up SSH key"
+          - mkdir -p ~/.ssh
+          - echo "$SSH_PRIVATE_KEY_SUCHANA_02" > ~/.ssh/id_ed25519
+          - chmod 600 ~/.ssh/id_ed25519
+          - ssh-keyscan -H $SSH_HOST_SUCHANA_02 >> ~/.ssh/known_hosts
+
+          # Step 3: Install NVM and set Node.js version
+          - echo "Install NVM and set Node.js version"
+          - curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
+          - export NVM_DIR="$HOME/.nvm"
+          - . "$NVM_DIR/nvm.sh"
+          - nvm install 18.18.0
+          - nvm use 18.18.0
+          - npm install
+
+          # Step 4: Run lint to check code quality
+          - echo "Run lint"
+          - export NODE_OPTIONS="--max-old-space-size=4096" 
+          - npm run lint
+
+          # Step 5: Deploy to the server
+          - echo "Deploy to server"
+          - |
+            ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no $SSH_USER_SUCHANA_02@$SSH_HOST_SUCHANA_02 << 'EOF'
+              cd /var/www/nestjs-project/ufind-admin-web || exit
+              git pull origin docker-build
+              source ~/.nvm/nvm.sh
+              nvm use 18.18.0
+              node -v
+              npm install
+              npm run build
+              pm2 reload ufind-admin-web 
+            EOF

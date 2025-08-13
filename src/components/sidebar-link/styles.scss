@@ -1,0 +1,112 @@
+.link {
+  display: flex;
+  column-gap: 8px;
+  align-items: center;
+  padding: 5px 0 5px 30px;
+  transition: 0.5s;
+
+  .material-icons {
+    color: #fff;
+    font-size: 18px;
+  }
+
+  &__name {
+    a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+    }
+  }
+
+  &:hover {
+    background: #ffffff56;
+    cursor: pointer;
+
+    // .material-icons{
+    //     color: $sidebarBgSecondary;
+    // }
+
+    // &__name{
+    //     a{
+    //         color: $sidebarBgSecondary !important;
+    //     }
+    // }
+  }
+
+  .MuiPaper-root {
+    background: transparent;
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    row-gap: 8px;
+
+    .MuiAccordionSummary-root {
+      padding: 0;
+      min-height: 0;
+
+      .MuiAccordionSummary-content {
+        display: flex;
+        align-items: center;
+        column-gap: 8px;
+        padding: 0;
+        margin: 0;
+
+        .MuiTypography-root {
+          color: #fff;
+        }
+      }
+
+      .MuiAccordionSummary-expandIconWrapper {
+        .MuiSvgIcon-root {
+          color: #fff;
+        }
+      }
+    }
+  }
+
+  .MuiCollapse-root {
+    margin-top: 8px;
+    width: 100%;
+    transition: 0.5s;
+    display: none;
+
+    .MuiAccordionDetails-root {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      // row-gap: 8px;
+
+      .link {
+        // padding: 10px;
+        border-radius: 4px;
+
+        // &:hover {
+        // background: #da291c;
+        // }
+      }
+    }
+  }
+
+  &__data {
+    width: 100%;
+    display: flex;
+    column-gap: 8px;
+    align-items: center;
+    padding: 10px 0 10px 30px;
+    transition: 0.5s;
+
+    &:hover {
+      background: #ffffff56;
+      cursor: pointer;
+    }
+
+    .material-icons {
+      color: #fff;
+    }
+
+    .link__name {
+      color: #fff;
+    }
+  }
+}
